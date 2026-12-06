@@ -1,0 +1,22 @@
+# Hooks: uv run lefthook install
+# CI runs `uv run lefthook run pre-commit --all-files` with the same commands.
+pre-commit:
+  commands:
+    ruff-format:
+      glob: "*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    ruff-check:
+      glob: "*.py"
+      run: uv run ruff check --fix {staged_files}
+      stage_fixed: true
+    uv-lock:
+      glob: "pyproject.toml"
+      run: uv lock --check
+
+pre-push:
+  commands:
+    mypy:
+      run: uv run mypy
+    pytest:
+      run: uv run pytest -m "not integration"
