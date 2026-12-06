@@ -544,7 +544,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pulsar-client", specifier = ">=3.13.0" },
-    { name = "teashop-orders", url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.0.0/teashop_orders-1.0.0-py3-none-any.whl" },
+    { name = "teashop-orders", url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.1.0/teashop_orders-1.1.0-py3-none-any.whl" },
 ]
 
 [package.metadata.requires-dev]
@@ -558,13 +558,13 @@ dev = [
 
 [[package]]
 name = "teashop-orders"
-version = "1.0.0"
-source = { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.0.0/teashop_orders-1.0.0-py3-none-any.whl" }
+version = "1.1.0"
+source = { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.1.0/teashop_orders-1.1.0-py3-none-any.whl" }
 dependencies = [
     { name = "pyfory" },
 ]
 wheels = [
-    { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.0.0/teashop_orders-1.0.0-py3-none-any.whl", hash = "sha256:e5d9e5e18ca95048e7e0c8988ddbc6676216f2e911eef46624642ec412f7de1e" },
+    { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.1.0/teashop_orders-1.1.0-py3-none-any.whl", hash = "sha256:896c0b881dcc8a639c1c65e8241c7249593ff75ee4ed56a1c02f1a436f3b5bdb" },
 ]
 
 [package.metadata]

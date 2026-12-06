@@ -54,4 +54,4 @@ exclude_dirs = ["tests", ".venv"]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.uv.sources]
-teashop-orders = { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.0.0/teashop_orders-1.0.0-py3-none-any.whl" }
+teashop-orders = { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.1.0/teashop_orders-1.1.0-py3-none-any.whl" }
