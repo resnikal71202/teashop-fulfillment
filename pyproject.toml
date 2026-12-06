@@ -7,7 +7,10 @@ authors = [
     { name = "Alex Resnik", email = "resnikal71202@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pulsar-client>=3.13.0",
+    "teashop-orders",
+]
 
 [project.scripts]
 teashop-fulfillment = "teashop_fulfillment:main"
@@ -18,6 +21,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "bandit[toml]>=1.9.4",
     "lefthook>=2.3.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
@@ -32,5 +36,22 @@ strict = true
 testpaths = ["tests"]
 markers = ["integration: needs a running Pulsar (teashop-infra)"]
 
+[[tool.mypy.overrides]]
+module = ["pulsar", "pulsar.*"]
+ignore_missing_imports = true
+
+# pyfory.dataclass lacks @dataclass_transform, so mypy rejects keyword
+# constructors of generated messages. Only tests build messages.
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disable_error_code = ["call-arg"]
+
+[tool.bandit]
+# Tests use assert by design; only application code is scanned.
+exclude_dirs = ["tests", ".venv"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.uv.sources]
+teashop-orders = { url = "https://github.com/resnikal71202/teashop-orders/releases/download/v1.0.0/teashop_orders-1.0.0-py3-none-any.whl" }

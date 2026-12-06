@@ -10,6 +10,9 @@ pre-commit:
       glob: "*.py"
       run: uv run ruff check --fix {staged_files}
       stage_fixed: true
+    bandit:
+      glob: "src/**/*.py"
+      run: uv run bandit -q -c pyproject.toml {staged_files}
     uv-lock:
       glob: "pyproject.toml"
       run: uv lock --check
